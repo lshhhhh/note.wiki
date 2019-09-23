@@ -1,1 +1,1 @@
-* [Vim Guide](https://github.com/lshhhhh/note/wiki/vim-guide-for...)
+* [Vim Guide](https://github.com/lshhhhh/note/wiki/vim-guide)
