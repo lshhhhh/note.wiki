@@ -18,7 +18,7 @@ o      # 수정모드 w/ new line
 
 :15           # 15번째 line으로 이동
 
-ctrl+p        # 자동완성
+수정모드에서 ctrl+p        # 자동완성
 
 shift+화살표    # 단어만큼 이동
 
