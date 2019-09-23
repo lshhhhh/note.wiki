@@ -5,8 +5,9 @@ G  # 맨아래로 이동
 
 v + 화살표로 지정      # block 지정
 x                   # 잘라내기
-yy                  # 1 line 복사
-10 yy               # 10 lines 복사
+y                   # 복사하기
+yy                  # 1 line 복사하기
+10 yy               # 10 lines 복사하기
 dd                  # 1 line 잘라내기
 10 dd               # 10 lines 잘라내기
 p                   # 붙여넣기
