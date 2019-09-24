@@ -25,6 +25,8 @@ shift+화살표    # 단어만큼 이동
 :set hlsearch # highlight search
 /[문자열]       # 문자열 search
 shift+3       # 커서에 있는 단어 highlight (search)
+n             # 아래로 search
+N             # 위로 search
 :nohl         # highlight 제거
 
 :vsplit [file_path] # 화면 세로 split (path 입력할 때 tab)
