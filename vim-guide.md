@@ -11,8 +11,8 @@ yy                  # 1 line 복사하기
 dd                  # 1 line 잘라내기
 10 dd               # 10 lines 잘라내기
 p                   # 붙여넣기
-<                   # 해당 block 왼쪽으로 tab
->                   # 해당 block 오른쪽으로 tab
+< (shift+,)         # 해당 block 왼쪽으로 tab
+> (shift+.)         # 해당 block 오른쪽으로 tab
 
 u      # 실행취소 (뒤로)
 ctrl+r # 실행취소를 취소 (앞으로)
