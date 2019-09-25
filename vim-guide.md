@@ -34,6 +34,8 @@ N             # 위로 search
 :vsplit [file_path] # 화면 세로 split (path 입력할 때 tab)
 :vs [file_path]     # 화면 세로 split
 :split [file_path]  # 화면 가로 split
+ctrl+w+w            # 반시계방향 창 이동
+ctrl+shift+w+w      # 시계방향 창 이동
 
 :set number
 :set nonumber
