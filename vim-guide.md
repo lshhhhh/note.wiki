@@ -45,6 +45,8 @@ ctrl+shift+w+w      # 역방향 창 이동
 
 :%s/[이전문자열]/[이후문자열]/gc # replace w/ check
 :%s/[이전문자열]/[이후문자열]    # replace w/o check
+:%s/[문자열]/gn # word count
+
 
 :w
 :wq
