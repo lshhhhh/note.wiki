@@ -10,18 +10,18 @@ import org.apache.spark.graphx._
 import org.apache.spark.rdd.RDD
 
 // Create an RDD for the vertices
+/*
 val users: RDD[(VertexId, (String, String))] =
   sc.parallelize(Array((3L, ("rxin", "student")), (7L, ("jgonzal", "postdoc")),
                        (5L, ("franklin", "prof")), (2L, ("istoica", "prof"))))
-
-// Create an RDD for the vertices
+*/
 val users: RDD[(VertexId, String)] =
-  sc.parallelize(Array((3L, "rxin"), (7L, "jgonzal"),
-                       (5L, "franklin"), (2L, "istoica")))
+  sc.parallelize(Array((3L, "sohyeon"), (4L, "jihwan"),
+                       (5L, "jiyoon"), (7L, "woojeong")))
 // Create an RDD for edges
 val relationships: RDD[Edge[String]] =
-  sc.parallelize(Array(Edge(3L, 7L, "collab"),    Edge(5L, 3L, "advisor"),
-                       Edge(2L, 5L, "colleague"), Edge(5L, 7L, "pi")))
+  sc.parallelize(Array(Edge(3L, 4L, "1"), Edge(4L, 3L, "1"),
+                       Edge(5L, 7L, "1"), Edge(5L, 7L, "1")))
 // Define a default user in case there are relationship with missing user
 val defaultUser = "John Doe"
 
@@ -34,10 +34,11 @@ graph.edges.filter(e => e.srcId > e.dstId).count
 
 import scala.util.Random
 // Pregel
-val sssp = graph.pregel("", 10, EdgeDirection.Either)(
-  (id, name, newName) => Random.shuffle(Array(name, newName).toList).head, // Vertex Program
+
+val sssp = graph.pregel("", 2, EdgeDirection.Either)(
+  (id, attr, msgSum) => attr + "/" + msgSum,
   triplet => {
-    Iterator((triplet.dstId, triplet.srcAttr + triplet.attr))
+    Iterator((triplet.dstId, triplet.srcAttr))
   },
   (a, b) => Random.shuffle(Array(a, b).toList).head
 )
