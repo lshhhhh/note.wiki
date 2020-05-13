@@ -32,6 +32,15 @@ val graph = Graph(users, relationships, defaultUser)
 graph.vertices.filter { case (id, name) => name == "rxin" }.count
 graph.edges.filter(e => e.srcId > e.dstId).count
 
+import scala.util.Random
 // Pregel
+val sssp = graph.pregel("", 10, EdgeDirection.Either)(
+  (id, name, newName) => Random.shuffle(Array(name, newName).toList).head, // Vertex Program
+  triplet => {
+    Iterator((triplet.dstId, triplet.srcAttr + triplet.attr))
+  },
+  (a, b) => Random.shuffle(Array(a, b).toList).head
+)
 
+println(sssp.vertices.collect.mkString("\n"))
 ```
