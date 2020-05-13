@@ -1,4 +1,6 @@
 `spark2-shell --master yarn`
+
+## GraphX
 ```scala
 import org.apache.spark._
 import org.apache.spark.graphx._
