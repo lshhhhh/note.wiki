@@ -1,4 +1,6 @@
-`spark2-shell --master yarn`
+## Spark-shell
+* with cluster
+  * `spark2-shell --master yarn`
 
 ## GraphX
 ```scala
