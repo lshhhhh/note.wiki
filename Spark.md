@@ -3,6 +3,11 @@
   * `spark2-shell --master yarn`
 
 ## GraphX
+* `VD`: vertex data type
+* `ED`: edge data type
+* `graph.pregel(list1)(list2)`
+    * list1: [the initial message, the maximum number of iterations, the edge direction in which to send messages]
+    * list2: [receiving messages (the vertex program, vprog), computing messages (sendMsg), combining messages (mergeMsg)]
 ```scala
 import org.apache.spark._
 import org.apache.spark.graphx._
