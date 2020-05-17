@@ -12,8 +12,8 @@
         * sendMsg: 다른 vertex로 message를 보내는데 사용하는 함수
         * mergeMsg: 두 개의 수신 message를 가져다가 하나의 message로 merge
         ```
-        (vertex j  ) -> sendMsg -> (vertex i [mergeMsg] -> [vprog]) -> vertex k
-        (vertex j+1) -> sendMsg r>                                  l> vertex k+1
+        (vertex j  ) -> [sendMsg] -> (vertex i [mergeMsg] -> [vprog]) -> vertex k
+        (vertex j+1) -> [sendMsg] r>                                  l> vertex k+1
         ```
 ```scala
 import org.apache.spark._
