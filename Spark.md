@@ -46,7 +46,7 @@ graph.vertices.filter { case (id, name) => name != "b1" }.count
 graph.edges.filter(e => e.srcId < e.dstId).count
 
 // Pregel
-val walkCnt = 5
+val walkLen = 5
 val initialMsg = (0L, List[(String, List[Double])]())
 val initialGraph = graph.mapVertices((id, v) => (0L, List(v)))
 
@@ -56,7 +56,7 @@ def vprog(vertexId: VertexId, value: (Long, List[(String, List[Double])]), messa
 }
 
 val sssp = initialGraph.pregel(
-initialMsg, walkCnt - 1, EdgeDirection.Out)(
+initialMsg, walkLen - 1, EdgeDirection.Out)(
 vprog, 
 triplet => { Iterator((triplet.dstId, triplet.srcAttr)) }, 
 (a, b) => Random.shuffle(Array(a, b).toList).head)
